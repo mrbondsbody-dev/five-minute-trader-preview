@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Analytics (Google Analytics + Microsoft Clarity) load only after cookie consent - see cookie-consent.js -->
+<script src="cookie-consent.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're In — The Five Minute Trader</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Fires once, when a visitor actually lands here via Stripe's post-payment redirect -
+  // this is the real "trial started" conversion, distinct from script.js's start_trial_click
+  // (which only tracks the button click, not whether checkout was completed).
+  window.addEventListener('DOMContentLoaded', function () {
+    function fireConversion() {
+      if (typeof gtag === 'function') {
+        gtag('event', 'trial_started', { event_category: 'conversion' });
+      }
+    }
+    if (typeof gtag === 'function') {
+      fireConversion();
+    } else {
+      // Analytics script loads async after cookie consent - retry briefly in case this page
+      // loads before gtag is ready (e.g. consent was just accepted on the previous page).
+      var attempts = 0;
+      var retry = setInterval(function () {
+        attempts++;
+        if (typeof gtag === 'function') {
+          fireConversion();
+          clearInterval(retry);
+        } else if (attempts > 20) {
+          clearInterval(retry);
+        }
+      }, 250);
+    }
+  });
+</script>
+</head>
+<body>
+
+<!-- ============ COOKIE CONSENT BANNER ============ -->
+<div class="cookie-banner" id="cookie-banner" hidden>
+  <p class="cookie-text">We use cookies for analytics (Google Analytics, Microsoft Clarity) to understand how visitors use this site. Essential site functions work either way. See our <a href="privacy.html">Privacy Policy</a> for details.</p>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-btn" id="cookie-reject">Reject</button>
+    <button type="button" class="cookie-btn" id="cookie-accept">Accept</button>
+  </div>
+</div>
+<button type="button" class="cookie-settings-btn" id="cookie-settings-btn" aria-label="Cookie settings" hidden>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
+    <circle cx="9" cy="9.5" r="1.1" fill="currentColor"/>
+    <circle cx="14.5" cy="8.5" r="0.9" fill="currentColor"/>
+    <circle cx="15" cy="13" r="1" fill="currentColor"/>
+    <circle cx="10" cy="14.5" r="0.8" fill="currentColor"/>
+  </svg>
+</button>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="The Five Minute Trader" width="140" height="70" class="logo-img">
+      <span class="nav-system-badge">F50 TRADING SYSTEM</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Back to Home</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="container narrow center">
+      <span class="section-label">You're In</span>
+      <h1 class="section-title">Welcome to The Five Minute Trader</h1>
+      <p class="lead">Your trial is confirmed.</p>
+
+      <p style="margin-top: 32px;">Check your email — your Discord invite, login details, and setup guide are on their way.</p>
+
+      <p class="legal-meta" style="margin-top: 40px;">Nothing arrived after a few minutes? Check spam, or email <a href="mailto:support@fiveminutetrader.com">support@fiveminutetrader.com</a> and we'll sort it.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="images/logo.png" alt="The Five Minute Trader" width="140" height="70" class="logo-img">
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#problem">The Problem</a>
+      <a href="index.html#system">How It Works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="disclaimers.html">Disclaimers</a>
+      <a href="https://billing.stripe.com/p/login/00w9AUcXJ4rD2cz08zaVa00" target="_blank" rel="noopener">Cancel Subscription</a>
+    </nav>
+  </div>
+  <div class="container footer-meta">
+    <p>F50 Trading · Unit A, 82 James Carter Road, Mildenhall, Suffolk, IP28 7DE, United Kingdom · <a href="mailto:support@fiveminutetrader.com">support@fiveminutetrader.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
