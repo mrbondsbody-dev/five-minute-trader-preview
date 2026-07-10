@@ -411,9 +411,12 @@ em { color: var(--accent); font-style: italic; }
 .pacing-step .cycle-num { margin: 0; }
 .pacing-step p { font-size: 14px; color: var(--text); line-height: 1.4; }
 @media (max-width: 640px) {
-  .pacing-strip { gap: 6px; }
-  .pacing-step { width: 90px; }
-  .cycle-arrow { transform: rotate(90deg); }
+  /* Stack the "what happens next" sequence into one clean vertical column
+     (step → down-arrow → step …) instead of a wrapping grid. Scoped to
+     .pacing-strip so it doesn't collide with the cycle-grid arrows. */
+  .pacing-strip { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 4px; }
+  .pacing-strip .pacing-step { width: auto; max-width: 260px; }
+  .pacing-strip .cycle-arrow { transform: rotate(90deg); margin: 2px 0; }
 }
 
 @media (max-width: 900px) {
