@@ -249,7 +249,7 @@ em { color: var(--accent); font-style: italic; }
 .section-reframe .container { position: relative; z-index: 1; }
 .reframe-headline { font-size: clamp(32px, 4.5vw, 52px); font-weight: 700; line-height: 1.15; margin-bottom: 22px; }
 .reframe-sub { font-size: clamp(17px, 1.6vw, 20px); color: var(--text-muted); max-width: 620px; margin: 0 auto; }
-.reframe-payoff { font-family: 'Public Sans', sans-serif; font-size: clamp(19px, 2vw, 22px); font-weight: 700; color: var(--accent); margin: 0 auto 32px; max-width: 620px; }
+.reframe-payoff { font-family: 'Public Sans', sans-serif; font-size: clamp(19px, 2vw, 22px); font-weight: 800; color: var(--text); margin: 0 auto 32px; max-width: 620px; }
 
 /* ============ FOUNDER TRUST NOTE ============ */
 .section-founder { padding: 40px 0; }
